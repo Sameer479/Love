@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Whispers of Love</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Dancing+Script:wght@600;700&display=swap">
+<style>
+/* Layout: one long romantic scroll. Hero, garden quote card, envelope letter, polaroid carousel, glowing finale. */
+:root{
+  --blush:#fde4ec; --rose:#f6a5c0; --pink:#ec4b8a; --deep:#d81b6a; --wine:#a8325e;
+  --cream:#f8ecd0; --ink:#8a3a5a;
+  --script:"Dancing Script","Brush Script MT",cursive;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blush);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto}
+section{position:relative;padding-block:72px;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--wine);opacity:.75;margin:0 0 10px}
+h1,h2{font-family:var(--script);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(3.4rem,13vw,6rem);line-height:1;color:var(--deep);text-shadow:0 0 28px rgba(236,75,138,.35)}
+h2{font-size:clamp(2.3rem,8vw,3.4rem);color:var(--deep)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+
+/* falling petals */
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.petal{position:absolute;top:-30px;border-radius:60% 40% 60% 40%;opacity:.7;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(540deg)}}
+
+/* hero + garden share the pink wash */
+.pinkwash{overflow-x:clip;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(160deg,#fdeaf0 0%,#f9c3d6 55%,#f294b5 100%)}
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 0px)}
+#typed{min-height:1.6em;font-style:italic;font-size:1.25rem;color:var(--wine);margin:18px 0 0}
+.caret::after{content:"|";animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.chev{display:inline-block;margin-top:34px;color:var(--deep);font-size:28px;animation:bob 1.8s ease-in-out infinite;text-decoration:none}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* night */
+.night{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));overflow:hidden;background:linear-gradient(180deg,#f9c3d6 0%,#7a3a78 35%,#2d1747 100%)}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.night{padding-block:96px}
+/* garden */
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.28);pointer-events:none}
+.quote{position:relative;max-width:460px;margin:30px auto 26px;background:rgba(255,255,255,.88);border-radius:22px;padding:34px 28px;
+  font-style:italic;font-size:1.3rem;color:var(--wine);box-shadow:0 18px 40px rgba(168,50,94,.18);min-height:130px;display:flex;align-items:center;justify-content:center}
+.quote::before,.quote::after{content:"“";position:absolute;top:6px;left:16px;font-size:2.6rem;color:var(--rose);font-style:normal}
+.quote::after{content:"”";top:auto;left:auto;bottom:-8px;right:16px}
+.btn{border:0;border-radius:999px;background:linear-gradient(135deg,var(--pink),var(--deep));color:#fff;padding:12px 28px;font-size:1.05rem;
+  box-shadow:0 10px 24px rgba(216,27,106,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.count{display:block;margin-top:12px;font-size:.9rem;opacity:.7}
+
+/* letter */
+.letterbg{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(180deg,#fdf6e4,var(--cream) 60%,#fbe3ea)}
+.letterbg h2{color:#b0506f}
+.env{position:relative;width:170px;height:112px;margin:64px auto 12px;cursor:pointer;background:#f7bfd0;border:2px solid #ee8fb0;border-radius:6px;
+  box-shadow:0 14px 28px rgba(168,50,94,.2);transition:transform .3s}
+.env:hover{transform:translateY(-3px)}
+.flap{position:absolute;inset:0 0 auto 0;height:62px;background:#f9d0dd;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;border-radius:4px 4px 0 0}
+.seal{position:absolute;left:50%;top:46px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6a9f,#b1124e);box-shadow:0 2px 6px rgba(0,0,0,.3);transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg)}
+.env.open .seal{opacity:0}
+.hint{font-style:italic;font-size:.95rem;color:var(--wine)}
+.paper{max-width:480px;margin:22px auto 0;background:#fffaf0;border:1px solid #ecd9b4;border-radius:6px;padding:0 26px;text-align:left;
+  max-height:0;overflow:hidden;opacity:0;transition:max-height 1s ease,opacity .6s,padding .6s;box-shadow:0 10px 26px rgba(150,110,60,.18)}
+.paper.show{max-height:900px;opacity:1;padding:26px}
+.paper h3{font-family:var(--script);font-size:1.7rem;margin:0 0 8px;color:var(--wine)}
+.paper p{margin:0 0 12px;font-size:1.12rem;color:#6e3a4d}
+.paper .sig{font-family:var(--script);font-size:1.5rem;text-align:right;color:var(--deep);margin:0}
+
+/* memories */
+.mem{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,#fbe3ea,#f7c0d3)}
+.stage{position:relative;height:380px;margin:30px auto 8px;max-width:520px;perspective:900px}
+.pol{position:absolute;left:50%;top:0;width:190px;background:#fff;padding:10px 10px 62px;border-radius:3px;box-shadow:0 14px 30px rgba(120,30,70,.25);
+  transition:transform .6s cubic-bezier(.3,.8,.3,1),opacity .6s;cursor:pointer;margin-left:-95px}
+.pol .pic{height:190px;border-radius:2px;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.pol .cap{position:absolute;left:8px;right:8px;bottom:6px;height:50px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--script);font-size:1.05rem;color:var(--wine);line-height:1.1}
+.pol svg{position:absolute;inset:0;width:100%;height:100%}
+.pol[data-pos="0"]{transform:translateX(0) scale(1.18);z-index:3}
+.pol[data-pos="-1"]{transform:translateX(-118px) rotate(-8deg) scale(.92);z-index:2;opacity:.9}
+.pol[data-pos="1"]{transform:translateX(118px) rotate(8deg) scale(.92);z-index:2;opacity:.9}
+.nav{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:30px}
+.nav button.arrow{width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--deep);box-shadow:0 4px 12px rgba(168,50,94,.25);font-size:18px}
+.dot{width:10px;height:10px;border-radius:50%;border:0;background:#f4a6c2;padding:0}
+.dot[aria-current="true"]{background:var(--deep);width:14px;height:14px}
+.upl{margin-top:14px;font-size:.9rem;color:var(--wine)}
+.upl label{text-decoration:underline;cursor:pointer}
+
+/* finale */
+.finale{position:relative;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(170deg,#f7a3c3 0%,#ec4b8a 55%,#d81b6a 100%);color:#fff;padding-block:90px 110px;overflow:hidden}
+.finale h2{color:#fff;text-shadow:0 0 22px rgba(255,255,255,.7),0 0 46px rgba(255,255,255,.35);font-size:clamp(2.8rem,10vw,4.4rem)}
+.bigheart{width:62px;height:56px;margin:0 auto 14px;animation:beat 1.4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(130,0,50,.4))}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.sub{font-style:italic;font-size:1.25rem;margin:10px 0 18px;opacity:.95}
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 22px;max-width:260px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.7)}
+.poem p{margin:6px 0;font-style:italic;font-size:1.2rem}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:36px auto 30px;max-width:520px}
+.trio div{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 8px;font-size:.95rem;backdrop-filter:blur(4px)}
+.trio b{display:block;font-family:var(--script);font-size:1.45rem;font-weight:700}
+.yours{font-family:var(--script);font-size:1.7rem;margin:0 0 20px}
+.btn.light{background:#fff;color:var(--deep)}
+.burst{position:fixed;pointer-events:none;z-index:20;font-size:22px;animation:rise 1.6s ease-out forwards}
+@keyframes rise{to{transform:translate(var(--dx),-240px) scale(1.6);opacity:0}}
+@media (max-width:420px){.pol{width:160px;margin-left:-80px}.pol .pic{height:160px}.pol[data-pos="-1"]{transform:translateX(-92px) rotate(-8deg) scale(.9)}.pol[data-pos="1"]{transform:translateX(92px) rotate(8deg) scale(.9)}.stage{height:300px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+
+<main>
+<div class="pinkwash">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">A love story</p>
+      <h1 id="title">Whispers of Love</h1>
+      <p id="typed" class="caret" aria-live="polite"></p>
+      <a class="chev" href="#garden" aria-label="Scroll down">⌄</a>
+    </section>
+    <section class="night" aria-label="Starry night">
+      <canvas id="stars"></canvas>
+      <p class="eyebrow" style="color:#ffe3ee;position:relative">Once upon a quiet night</p>
+      <h2 style="color:#fff;position:relative;text-shadow:0 0 20px rgba(255,255,255,.5)">Under the Stars</h2>
+      <p style="position:relative;color:#ffe3ee;font-style:italic;margin:10px 0 0">Every star I wished on led me to you.</p>
+    </section>
+    <section id="garden">
+      <span class="bubble" style="width:120px;height:120px;left:-40px;top:30px"></span>
+      <span class="bubble" style="width:170px;height:170px;right:-70px;top:150px"></span>
+      <p class="eyebrow">Our garden</p>
+      <h2>Garden of Love</h2>
+      <div class="quote" id="quote">Every moment with you blooms into something beautiful.</div>
+      <button class="btn" id="pick">🌹 Pick a Rose</button>
+      <span class="count" id="count">0 of 6 roses picked</span>
+    </section>
+  </div>
+</div>
+
+<div class="letterbg">
+  <div class="wrap">
+    <section>
+      <p class="eyebrow">A message for you</p>
+      <h2>The Love Letter</h2>
+      <div class="env" id="env" role="button" tabindex="0" aria-label="Open the love letter" aria-expanded="false">
+        <div class="flap"></div><div class="seal"></div>
+      </div>
+      <p class="hint" id="hint">Click the envelope to open 💌</p>
+      <article class="paper" id="paper">
+        <h3 id="to"></h3>
+        <p id="l1"></p><p id="l2"></p><p id="l3"></p>
+        <p class="sig" id="sig"></p>
+      </article>
+    </section>
+  </div>
+</div>
+
+<div class="mem">
+  <div class="wrap">
+    <section>
+      <p class="eyebrow">Captured moments</p>
+      <h2>Our Memories</h2>
+      <div class="stage" id="stage"></div>
+      <div class="nav">
+        <button class="arrow" id="prev" aria-label="Previous memory">‹</button>
+        <span id="dots" style="display:flex;gap:8px;align-items:center"></span>
+        <button class="arrow" id="next" aria-label="Next memory">›</button>
+      </div>
+      <p class="upl"><label for="file">Add your own photo to this memory</label>
+        <input id="file" type="file" accept="image/*" hidden></p>
+    </section>
+  </div>
+</div>
+
+<div class="finale">
+  <div class="wrap" style="text-align:center">
+    <svg class="bigheart" viewBox="0 0 32 29" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa8"/><stop offset="1" stop-color="#c2104f"/></linearGradient></defs><path fill="url(#hg)" d="M23.6 0c-3 0-5.6 1.6-7.6 4.2C14 1.6 11.4 0 8.4 0 3.8 0 0 3.7 0 8.4c0 9.3 14.8 19.2 16 20.6 1.2-1.4 16-11.3 16-20.6C32 3.7 28.2 0 23.6 0z"/></svg>
+    <h2>Whispers of Love</h2>
+    <p class="sub" id="greatest">You are my greatest adventure ❤</p>
+    <div class="divider">♥</div>
+    <div class="poem">
+      <p>In you, I found a love that feels like home,</p>
+      <p>A gentle warmth that I have always known.</p>
+      <p>Through every storm, through life, we shall</p>
+      <p>Hold on to our love.</p>
+    </div>
+    <div class="trio">
+      <div><b>Forever</b>Every heartbeat</div>
+      <div><b>Always</b>Every season</div>
+      <div><b>Together</b>Every dream</div>
+    </div>
+    <p class="yours">— Yours, forever &amp; always ♥</p>
+    <button class="btn light" id="send">♥ Send Love</button>
+  </div>
+</div>
+</main>
+
+<script>
+/* ===== EDIT THIS: make it yours ===== */
+const CONFIG = {
+  to: "To You, My Love,",
+  from: "Forever yours",
+  tagline: ["every day is magic", "just because it's you"],
+  roses: [
+    "Every moment with you blooms into something beautiful.",
+    "You are my sunshine on the cloudiest days.",
+    "Home is wherever I am with you.",
+    "I fall for you a little more every morning.",
+    "Your laugh is my favourite sound in the world.",
+    "You are the best thing that ever happened to me."
+  ],
+  letter: [
+    "There aren't enough words in any language to describe what you mean to me. You are the first thought of my morning and the last of my evening.",
+    "You make ordinary days feel like a story I never want to end. Thank you for every laugh, every hug, and every quiet moment.",
+    "Whatever tomorrow brings, I want to face it holding your hand. Thank you for being you."
+  ],
+  memories: [
+    {cap:"I want to be by your side", kind:"sunset"},
+    {cap:"You are my rose in the garden", kind:"roses"},
+    {cap:"Hold my hand, always", kind:"hands"}
+  ]
+};
+/* ===================================== */
+
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* petals */
+const petals=$("petals"),cols=["#ff9ebc","#f67aa4","#ffc4d6","#ffd9a0","#ff6f9c"];
+function petal(){
+  const p=document.createElement("span");p.className="petal";
+  const s=6+Math.random()*10;
+  p.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s*1.2}px;background:${cols[Math.random()*cols.length|0]};--dx:${(Math.random()-.5)*160}px;animation-duration:${7+Math.random()*7}s`;
+  petals.appendChild(p);setTimeout(()=>p.remove(),15000);
+}
+if(!reduce){for(let i=0;i<10;i++)setTimeout(petal,i*300);setInterval(petal,900)}
+
+/* typing tagline */
+(function(){
+  const el=$("typed");let li=0,ci=0,del=false;
+  function tick(){
+    const t=CONFIG.tagline[li];
+    if(reduce){el.textContent=t;el.classList.remove("caret");return}
+    el.textContent=t.slice(0,ci);
+    if(!del&&ci<t.length){ci++;return setTimeout(tick,85)}
+    if(!del){del=true;return setTimeout(tick,1500)}
+    if(ci>0){ci--;return setTimeout(tick,40)}
+    del=false;li=(li+1)%CONFIG.tagline.length;setTimeout(tick,300);
+  }
+  tick();
+})();
+
+/* stars */
+(function(){
+  const c=$("stars"),x=c.getContext("2d");let W,H,st=[];
+  function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;st=Array.from({length:Math.round(W*H/2800)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,t:Math.random()*6}))}
+  function draw(t){x.clearRect(0,0,W,H);for(const s of st){x.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.t));x.fillStyle="#fff";x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}if(!reduce)requestAnimationFrame(draw)}
+  size();addEventListener("resize",size);requestAnimationFrame(draw);
+})();
+
+/* garden */
+let picked=0,ri=0;
+function burst(emoji,x,y,n){
+  if(reduce)return;
+  for(let i=0;i<n;i++){
+    const b=document.createElement("span");b.className="burst";b.textContent=emoji;
+    b.style.left=(x+(Math.random()-.5)*60)+"px";b.style.top=y+"px";b.style.setProperty("--dx",(Math.random()-.5)*160+"px");
+    b.style.animationDelay=(i*60)+"ms";document.body.appendChild(b);setTimeout(()=>b.remove(),2200);
+  }
+}
+$("pick").addEventListener("click",e=>{
+  ri=(ri+1)%CONFIG.roses.length;picked=Math.min(picked+1,CONFIG.roses.length);
+  $("quote").textContent=CONFIG.roses[ri];
+  $("count").textContent=`${picked} of ${CONFIG.roses.length} roses picked`;
+  burst("🌹",e.clientX,e.clientY,6);
+});
+
+/* letter */
+$("to").textContent=CONFIG.to;
+["l1","l2","l3"].forEach((id,i)=>$(id).textContent=CONFIG.letter[i]||"");
+$("sig").textContent=CONFIG.from;
+function toggleEnv(){
+  const o=$("env").classList.toggle("open");
+  $("paper").classList.toggle("show",o);
+  $("env").setAttribute("aria-expanded",o);
+  $("hint").textContent=o?"Click again to close":"Click the envelope to open 💌";
+}
+$("env").addEventListener("click",toggleEnv);
+$("env").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleEnv()}});
+
+/* memories: painted placeholders until a real photo is added */
+const art={
+  sunset:`<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d6aa8"/><stop offset=".55" stop-color="#f0a08a"/><stop offset="1" stop-color="#f9d5a0"/></linearGradient></defs><rect width="100" height="100" fill="url(#s)"/><circle cx="62" cy="52" r="12" fill="#fff3c8" opacity=".9"/><rect y="62" width="100" height="38" fill="#c98aa0" opacity=".6"/><path d="M30 62 l0 -16 a3 3 0 1 1 6 0 l0 16z M40 62 l0 -14 a3 3 0 1 1 6 0 l0 14z" fill="#3b2a4a"/>`,
+  roses:`<rect width="100" height="100" fill="#f4d9d9"/>${[[34,40,16],[56,36,15],[46,58,17],[68,56,13],[24,60,12]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#c4163f"/><circle cx="${x}" cy="${y}" r="${r*.6}" fill="#e23a5f"/><circle cx="${x}" cy="${y}" r="${r*.25}" fill="#8e0f2e"/>`).join("")}<path d="M44 76 l-6 24 M52 76 l8 24" stroke="#4f7a4a" stroke-width="3"/>`,
+  hands:`<defs><radialGradient id="b" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#fff0e6"/><stop offset="1" stop-color="#f0b9c8"/></radialGradient></defs><rect width="100" height="100" fill="url(#b)"/><circle cx="20" cy="22" r="6" fill="#fff" opacity=".6"/><circle cx="80" cy="30" r="9" fill="#fff" opacity=".45"/><circle cx="72" cy="78" r="7" fill="#fff" opacity=".5"/><path d="M50 70 C20 52 28 30 42 32 C46 33 49 36 50 39 C51 36 54 33 58 32 C72 30 80 52 50 70z" fill="#e8628d"/>`
+};
+const stage=$("stage"),dots=$("dots");
+const photos={};let cur=0;
+CONFIG.memories.forEach((m,i)=>{
+  const f=document.createElement("figure");f.className="pol";f.style.margin="0 0 0 -95px";f.tabIndex=-1;
+  f.innerHTML=`<div class="pic"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${art[m.kind]||art.hands}</svg></div><figcaption class="cap">${m.cap}</figcaption>`;
+  f.addEventListener("click",()=>go(i));
+  stage.appendChild(f);
+  const d=document.createElement("button");d.className="dot";d.setAttribute("aria-label","Memory "+(i+1));d.addEventListener("click",()=>go(i));dots.appendChild(d);
+});
+const n=CONFIG.memories.length;
+function go(i){
+  cur=(i+n)%n;
+  [...stage.children].forEach((f,k)=>{
+    let p=((k-cur+n+1)%n)-1; // -1,0,1
+    f.dataset.pos=p;
+    f.style.visibility=Math.abs(p)>1?"hidden":"visible";
+  });
+  [...dots.children].forEach((d,k)=>d.setAttribute("aria-current",k===cur));
+}
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+$("file").addEventListener("change",e=>{
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();r.onload=()=>{
+    const pic=stage.children[cur].querySelector(".pic");
+    pic.innerHTML="";pic.style.backgroundImage=`url(${r.result})`;
+  };r.readAsDataURL(file);
+});
+go(0);
+
+/* finale */
+$("send").addEventListener("click",e=>{
+  burst("💖",e.clientX,e.clientY,10);
+  $("send").textContent="♥ Sent with love";
+});
+</script>
+
+</body>
+</html>
